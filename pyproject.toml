@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synthetic-face-retrieval"
+version = "1.0.0"
+description = "Offline retrieval and abstention on procedurally generated faces"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0,<2.5", "opencv-python-headless>=4.10,<5"]
+
+[project.scripts]
+synthface = "synthface.cli:main"
+
+[tool.setuptools.package-data]
+synthface = ["*.toml", "*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100

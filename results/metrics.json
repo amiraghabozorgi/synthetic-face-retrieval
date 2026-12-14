@@ -1,0 +1,39 @@
+{
+  "python": "3.12.16",
+  "opencv": "4.13.0",
+  "numpy": "2.3.5",
+  "train_seconds": 1.0168267900000956,
+  "development": {
+    "top1": 0.9890625,
+    "top5": 0.99140625,
+    "map": 0.9896393946901597,
+    "accepted_correct": 1233,
+    "accepted_wrong": 0,
+    "accepted_unknown": 32,
+    "rejected_known": 47,
+    "dir": 0.96328125,
+    "far": 0.05,
+    "frr": 0.03671875,
+    "auc": 0.983756103515625
+  },
+  "test": {
+    "top1": 0.99375,
+    "top5": 0.99375,
+    "map": 0.993338628846239,
+    "accepted_correct": 1248,
+    "accepted_wrong": 0,
+    "accepted_unknown": 5,
+    "rejected_known": 32,
+    "dir": 0.975,
+    "far": 0.0078125,
+    "frr": 0.025,
+    "auc": 0.99314208984375,
+    "top1_ci": [
+      0.98828125,
+      0.9984375
+    ],
+    "queries": 1920,
+    "detected": 1915,
+    "localized": 1896
+  }
+}

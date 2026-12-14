@@ -1,0 +1,364 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={Synthetic Face Retrieval with an Abstention Rule},
+  pdfauthor={Amir Mohammad Aghabozorgi}
+}
+
+\definecolor{codegray}{RGB}{245,245,245}
+\definecolor{darkgreen}{RGB}{0,105,70}
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codegray},
+  frame=single,
+  rulecolor=\color{black!25},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  keywordstyle=\color{blue!65!black}\bfseries,
+  commentstyle=\color{darkgreen},
+  stringstyle=\color{red!55!black}
+}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{0.8cm}
+
+\includegraphics[width=0.24\textwidth]{sharif-logo.png}
+
+\vspace{0.8cm}
+{\Large\bfseries Sharif University of Technology\par}
+\vspace{0.35cm}
+{\large Digital Image Processing Course\par}
+
+\vfill
+
+{\Huge\bfseries Synthetic Face Retrieval with an Abstention Rule\par}
+\vspace{0.55cm}
+{\Large Eye Alignment, Visual Descriptors, and Source Attribution\par}
+
+\vfill
+
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{rl}
+\textbf{Student Name:} & Amir Mohammad Aghabozorgi \\
+\end{tabular}
+
+\vfill
+
+{\large Project Report\par}
+\vspace{0.35cm}
+{\large November 2025\par}
+
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+
+\begin{abstract}
+A search can return a nearest image even when the query has no corresponding entry. This study separates ranking from the decision to attach a record. A procedural renderer supplies labeled portraits, independent captures and eight paired image conditions. A detector locates cartoon eyes from pixels. The selected descriptor combines a learned discriminant projection with histograms of oriented gradients. A second stage extracts attributed facts from fictional documents only after a match clears two thresholds.
+
+Across 1,280 enrolled test queries, the correct portrait ranked first 1,272 times (99.375\%). The system accepted 1,248 correct matches and rejected all eight ranking failures. It also accepted five of 640 queries absent from the gallery. These five errors involved just two distinct portraits. The results characterize this generator and gallery size. They provide no estimate of real-person recognition accuracy.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Project Scope and System Architecture}
+
+How much performance comes from alignment, how much from representation, and what is lost when the system can abstain? The whole pipeline runs locally. This design makes both correct and incorrect decisions inspectable without collecting personal information.
+
+The project addresses a controlled version of reverse image search. It replaces web pages with local reference images and attributed fictional records. The query generator supplies the input image directly. The retrieval code never receives the generating portrait label, the intended result or the reference documents.
+
+\subsection{Three Retrieval Outcomes}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{figures/cases.png}
+\caption{Three test queries with rounded scores. In the middle row the detector misplaces an eye and the system rejects the match. In the last row both thresholds are met despite the missing gallery entry. The rows illustrate distinct outcomes.}
+\end{figure}
+
+\subsection{Implementation Files}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{p{0.32\textwidth}p{0.60\textwidth}}
+\toprule
+\textbf{File or directory} & \textbf{Responsibility} \\
+\midrule
+\code{scenes.py} & Generates independent captures and paired treatments. \\
+\code{vision.py} & Detects eye pairs, aligns images and assesses their quality. \\
+\code{retrieval.py} & Fits the projection, encodes crops and ranks references. \\
+\code{engine.py} & Applies the acceptance rule before requesting a record. \\
+\code{records.py} & Tracks document text, supporting spans and conflicts. \\
+\code{cli.py} & Runs queries and exports the offline interactive gallery. \\
+\code{experiments/} & Selects methods, measures performance and checks results. \\
+\bottomrule
+\end{tabular}
+\caption{The Python modules reside in \code{src/synthface/}. The experiment scripts run at the repository root.}
+\end{table}
+
+\newpage
+
+\section{Collection and Experimental Design}
+
+A class is one set of drawing parameters. Enrollment gives the gallery two views of that class. A query either shares its drawing parameters with an enrolled class or comes from an additional, disjoint class. Retrieval receives a grayscale array. It has no access to the drawing seed, the annotated eye centers or the source documents.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},
+ block/.style={draw,rounded corners=3pt,fill=blue!7,minimum height=.96cm,align=center,text width=2.85cm},
+ edge/.style={-{Stealth[length=2mm]},thick}]
+\node[block] (a) at (0,0) {Reference views\\and queries};
+\node[block] (b) at (3.9,0) {Eye detection\\and alignment};
+\node[block] (c) at (7.8,0) {Enhancement\\and descriptors};
+\node[block] (d) at (11.7,0) {Score views\\and rank classes};
+\node[block] (e) at (11.7,-1.7) {Score and\\gap checks};
+\node[block] (f) at (6.6,-1.7) {Extract claims\\with evidence};
+\node[block,draw,fill=yellow!12] (g) at (11.7,-3.3) {Abstain and\\withhold record};
+\node[block] (h) at (0,-1.7) {Local fictional\\documents};
+\draw[edge] (a)--(b);\draw[edge] (b)--(c);\draw[edge] (c)--(d);\draw[edge] (d)--(e);
+\draw[edge] (e)--node[above]{accept}(f);\draw[edge] (e)--node[right]{reject}(g);
+\draw[edge] (h)--node[above]{selected class}(f);
+\end{tikzpicture}
+\caption{Processing order. A detection failure also ends in abstention, before any score is computed. Document content cannot affect the visual ranking.}
+\end{figure}
+
+\subsection{Independent Partitions}
+
+The base seed is 271828. A split code and portrait index determine morphology, including head shape, hairline, eye spacing, brows and mouth. A separate stream per view changes gaze, expression, background, scale, rotation, exposure and translation. Numeric class labels are local to each split. A repeated label across splits refers to different drawings.
+
+\begin{table}[H]
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrl@{}}
+\toprule
+\textbf{Partition}&\textbf{Classes}&\textbf{Views}&\textbf{Purpose}\\ \midrule
+Training &120&720&Learn a projection from six views each\\
+Development &80 + 40&1,920&Choose the method and thresholds\\
+Test &80 + 40&1,920&Estimate performance after selection\\
+Demo &80 + 40&64 shown&Replay eight portraits in eight conditions\\ \bottomrule
+\end{tabular*}
+\caption{In each retrieval partition the first 80 classes are enrolled and the next 40 are absent. The 160 reference views per gallery are separate from the query counts.}
+\end{table}
+
+\subsection{Paired Interventions}
+
+Each of two query captures is rendered once per condition. Clean images retain the capture variation. Dim images use gain 0.43 and low contrast uses gain 0.29 around gray level 128. Noise adds independent Gaussian samples with standard deviation 24 on the 8-bit scale. Blur uses a Gaussian with $\sigma=2.1$ pixels. Low resolution reduces each side from 160 to 42 pixels and uses bicubic upsampling. Mixed degradation combines blur ($\sigma=1.25$), a horizontal gain ramp from 0.23 to 0.82 and noise ($\sigma=12$). Occlusion places a fixed gray rectangle over the lower face.
+
+The repeated conditions are correlated observations. Reported uncertainty therefore resamples whole portrait classes, retaining every view and condition within a class.
+\newpage
+\section{From Pixels to a Ranked Gallery}
+
+\subsection{Localization and Image Preprocessing}
+
+The detector searches a central region of each $160\times160$ image for a synthetic eye template at scales 0.88, 1.00 and 1.12. Normalized cross-correlation gives up to four local peaks per scale, separated by suppression disks of radius 10 pixels. Each peak must reach 0.28. Candidate pairs need 29--58 pixels of horizontal separation and an absolute slope no greater than 0.36. The pair with the highest mean response must reach 0.39. These choices were explored on development images.
+
+A similarity transform maps the eye centers to $(19,26)$ and $(45,26)$ in a $64\times64$ crop. The quality indicators are mean intensity, standard deviation and variance of the discrete Laplacian. The last responds to both sharp edges and noise. The enhancement comparison includes an unchanged crop, min--max scaling, gamma correction ($0.6$), percentile stretch, Gaussian smoothing ($\sigma=0.95$), global histogram equalization, contrast-limited adaptive histogram equalization (CLAHE) \cite{ref1} and a conditional rule.
+
+CLAHE uses a $4\times4$ tile grid and clip limit 2. The conditional rule smooths when Laplacian variance exceeds 5,500 and stretches when the original standard deviation is below 26. The selected stretch maps the second and 98th percentiles to 0 and 255, clips the tails and leaves constant crops unchanged. Enhancement follows localization, so it cannot recover a missed eye pair.
+
+\subsection{Learning and Representation}
+
+The pixel baseline downsamples the crop to $16\times16$, subtracts the mean and divides by the Euclidean norm with a numerical floor. The learned alternative follows the Fisher discrimination principle \cite{ref2}. For a training vector $x_{ij}$, class mean $\mu_i$ and average class mean $\mu$, define
+\[
+ S_w=\frac{1}{N}\sum_{ij}(x_{ij}-\mu_i)(x_{ij}-\mu_i)^\top,\qquad
+ S_b=\sum_i(\mu_i-\mu)(\mu_i-\mu)^\top .
+\]
+Let $S_w=U\Lambda U^\top$ and $W=U(\Lambda+\lambda I)^{-1/2}$ with
+$\lambda=0.5\,\mathrm{tr}(S_w)/256+10^{-8}$. The 64 leading eigenvectors $V$ of $W^\top S_bW$ define the unit-normalized projection of $V^\top W^\top(x-\mu)$. The ridge reduces amplification of poorly observed directions. Training uses raw aligned crops from two clean views and one each with noise, mixed degradation, low resolution and occlusion. All 720 yielded detections. The projection stays fixed across enhancement experiments.
+
+The gradient baseline uses nine orientation bins, $8\times8$ cells and overlapping $2\times2$-cell blocks with one-cell stride \cite{ref3}. This yields $7^2\cdot4\cdot9=1{,}764$ entries. Fusion concatenates the unit gradient and Fisher vectors, then normalizes again. For nonzero components its cosine score is the mean of their two cosines.
+
+\subsection{Ranking and Selection}
+
+For unit vectors $q,r\in\mathbb{R}^{d}$, the two scores are $q^\top r$ and $1-\lVert q-r\rVert_1/\sqrt{d}$. A class receives its best reference score. Stable sorting resolves ties by gallery order. Development selection maximizes image-level mean average precision across $8\times4\times2=64$ configurations, breaking ties by top-1 accuracy. The winning combination uses stretch, fusion and cosine similarity.
+\newpage
+\section{Retrieval Results and Ablations}
+
+Top-$k$ counts the fraction of enrolled queries whose true class is in the first $k$ distinct classes. Image-level average precision (AP) instead uses the ranks $r_1<r_2$ of the two relevant images among all 160 references. Thus $\mathrm{AP}=(1/r_1+2/r_2)/2$. The mean over enrolled queries is mAP. Failed detections receive zero for both measures.
+
+On the test split, top-1 and top-5 were both 99.375\% and mAP was 0.99334. Of eight failures, three lacked a detection and five returned the true class below rank five. The percentile 95\% interval for top-1 was 98.83--99.84\%, from 5,000 bootstrap draws of 80 enrolled classes with replacement. This describes query variation conditional on the fitted system and gallery. It does not account for new renderers or retraining.
+
+\begin{table}[H]
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\textbf{Representation or change}&\textbf{Dimensions}&\textbf{Top-1 (\%)}&\textbf{Top-5 (\%)}&\textbf{mAP}\\ \midrule
+Normalized pixels&256&96.563&99.219&0.95801\\
+Gradient histograms&1,764&91.641&96.953&0.92398\\
+Fisher projection&64&99.375&99.453&0.99313\\
+\textbf{Selected fusion}&\textbf{1,828}&\textbf{99.375}&\textbf{99.375}&\textbf{0.99334}\\
+Fusion with scaled $L_1$&1,828&99.375&99.375&0.99331\\
+Fusion with fixed crop&1,828&17.188&34.688&0.16300\\ \bottomrule
+\end{tabular*}
+\caption{Test results with one component changed at a time. The fixed-crop baseline resizes the central $104\times104$ pixels in both query and gallery, bypassing localization. The projection remains trained on aligned images.}
+\end{table}
+
+The fixed crop loses 82.19 percentage points of top-1 accuracy. This measures a pipeline intervention that also changes the projection's input distribution. It does not isolate a causal effect of the detector alone. Fisher alone matches the fusion result at rank one with far fewer dimensions. Its slightly higher top-5 and the small mAP differences argue against claiming a general advantage for fusion.
+\subsection{Does Enhancement Help?}
+
+\begin{table}[H]
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\textbf{Enhancement}&\textbf{Development mAP}&\textbf{Test mAP}&\textbf{Test top-1 (\%)}\\ \midrule
+Unchanged&0.98956&0.99385&99.375\\
+Min--max scaling&0.98956&0.99385&99.375\\
+Gamma correction&0.98959&0.99384&99.375\\
+\textbf{Percentile stretch}&\textbf{0.98964}&\textbf{0.99334}&\textbf{99.375}\\
+Gaussian smoothing&0.98958&0.99321&99.375\\
+Global equalization&0.98773&0.98981&99.375\\
+CLAHE&0.98898&0.99389&99.375\\
+Conditional rule&0.98956&0.99385&99.375\\ \bottomrule
+\end{tabular*}
+\caption{Fusion and cosine held fixed. Stretch won by a small development margin. All eight methods tied on test top-1. Retaining the development choice avoids tuning on test outcomes.}
+\end{table}
+
+\newpage
+\section{When Should the System Abstain?}
+
+Let $s_1$ and $s_2$ be the two highest distinct-class scores. Acceptance requires a detection, $s_1\geq\tau$ and $s_1-s_2\geq\delta$. Development calibration considers 101 equally spaced margins from 0 to 0.25. For each, the least restrictive score boundary permitting at most 32 of 640 absent queries is found by sorting their eligible scores and excluding ties at the first disallowed score. The rule maximizes correct acceptances, then minimizes incorrect acceptances and favors smaller margins.
+
+The chosen boundary was $\tau\approx0.82132733$ and $\delta=0.025$. At this setting the development false acceptance rate was 5.00\%, with 1,233 enrolled queries correctly accepted. The budget governs only the development sample and offers no guarantee elsewhere.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.89\linewidth]{figures/boundary.png}
+\caption{Test scores for the 1,915 detected queries. Points above and right of the dashed thresholds are accepted. Five queries without detections were rejected. A similarity score is not a calibrated probability.}
+\end{figure}
+
+\subsection{Two Denominators}
+
+Among enrolled queries, $1{,}248/1{,}280=97.50\%$ were correctly accepted. The rejection rate was $32/1{,}280=2.50\%$, with no accepted wrong classes in this set. Among absent queries, the false acceptance rate was $5/640=0.78125\%$. Four of these came from different treatments of a single capture of P095. The fifth came from P108. All pointed to P013. Counting classes instead of queries, two of 40 absent classes produced at least one false acceptance.
+
+For a separate threshold-free membership diagnostic, the empirical area under the ROC curve was 0.99314. This is the probability that a random enrolled query outscores a random absent query, awarding half credit for ties. It uses $s_1$ alone and assigns $-2$ to a missing detection. It does not test whether the winning class is correct.
+
+\subsection{Localization Failures}
+
+A pair is localized when both predicted centers lie within four pixels of their annotated locations. This held for 1,896 of 1,920 queries (98.75\%). All eight enrolled ranking errors involved missing or misplaced eyes. Separately, the detector returned no pairs on 100 uniform fields, 100 noise fields and 100 scenes of random disks. These simple negatives omit difficult structured backgrounds.
+\newpage
+\section{Image Quality and Document Evidence}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.93\linewidth]{figures/conditions.png}
+\caption{Each row contains 160 enrolled queries. Circles show correct rankings before the acceptance rule. Squares show correct accepted matches. The axis starts at 83\% to make the separation visible.}
+\end{figure}
+
+The clean, dim, low-contrast and noisy conditions yielded 160 correct acceptances each. Blur led to three ranking failures and downsampling led to five. Under mixed degradation, two correct rankings failed the decision rule. Occlusion had the largest effect on acceptance. The correct portrait ranked first in all 160 occluded queries but only 138 cleared both thresholds. A report limited to top-1 would hide that loss.
+
+\subsection{Extracting Only Supported Fields}
+
+After acceptance, two local documents supply a fictional alias, region, occupation and age. Unicode normalization and whitespace cleanup precede rule-based entity extraction. Each mention stores the source identifier, normalized text and half-open character offsets. Identical values can have multiple supporting spans. A missing or disputed field has a null value, with disagreements retained for inspection.
+
+For example, the demonstration card for P007 places the portrait in Altair Quay. Its second note says Sable Reach. The displayed region stays unresolved. Even a well-supported claim belongs to the retrieved card alone. A false match could still attach the wrong card to a query.
+
+\begin{table}[H]
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\textbf{Extractor}&\textbf{TP}&\textbf{FP}&\textbf{FN}&\textbf{Precision}&\textbf{Recall}&\textbf{Micro F1}\\ \midrule
+Literal labels&14&0&17&1.000&0.452&0.622\\
+Labels and contextual cues&27&1&4&0.964&0.871&0.915\\ \bottomrule
+\end{tabular*}
+\caption{Twenty synthetic fixtures contain 31 distinct within-document field--value pairs. A hit requires both field type and exact normalized mention text. Counts are pooled across documents.}
+\end{table}
+
+The contextual rules handle phrases such as \emph{known as} and \emph{works as}. They mistake \emph{From memory} for a region and miss the four entities in two unconstrained sentences. These fixtures probe a known grammar and its boundaries. They cannot establish accuracy on unseen prose, multilingual text or documents about real people.
+\newpage
+\section{Engineering and Interpretation}
+
+\subsection{Runtime and Memory}
+
+The reference run used Linux x86-64 on an AMD EPYC 9V74 CPU, Python 3.12.16, NumPy 2.3.5 and OpenCV 4.13.0. OpenCV used one thread with OpenCL disabled. The run limited OpenBLAS and OpenMP to one thread. The measurements describe a shared execution environment and may vary with hardware, load and linked numerical libraries.
+
+\begin{table}[H]
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+\textbf{Measurement}&\textbf{Observed value}\\ \midrule
+Fit projection in benchmark process&1.017 s\\
+Separate cold start including fit and gallery construction&1.299 s\\
+Median / 95th percentile per query&1.138 / 1.363 ms\\
+Reference descriptor storage ($160\times1{,}828\times4$ bytes)&1,169,920 bytes\\
+Peak resident memory of profiling process&65.01 MiB\\ \bottomrule
+\end{tabular*}
+\caption{After 12 warm-up queries, timing covers quality assessment, detection, enhancement, encoding, ranking and any document processing. It excludes drawing the scene, exporting images and browser rendering. All 1,920 single-query winners and decisions matched the batch run.}
+\end{table}
+
+Exhaustive cosine scoring costs $O(Gd)$ for $G$ views and dimension $d$. Sorting class maxima adds $O(C\log C)$ for $C$ classes. Development encoding with stretch averaged 0.173 ms per fused crop versus 0.101 ms for Fisher alone. These single-run batch averages include enhancement. The 64-dimensional representation is a reasonable alternative when storage dominates. Any such change requires recalibrating the rejection boundary.
+
+\subsection{Choice of Baselines}
+
+FaceNet learns a distance embedding using triplets \cite{ref4}. ArcFace introduces an angular margin during training \cite{ref5}. Dlib's example exposes a 128-dimensional representation with separate landmark and recognition models \cite{ref6}. All three would require specific trained artifacts or new training protocols. This experiment evaluates stylized shapes with known geometry. The projection can be trained on the same renderer without external face datasets, biometric weights or a graphics processor. No performance comparison against those models was run.
+
+BERT supports downstream adaptation through contextual representations \cite{ref7}. Twenty constrained examples do not support a defensible estimate of generalization for a fine-tuned transformer. The implemented comparison instead measures how much context cues add to explicit labels. No transformer was trained or benchmarked.
+
+\subsection{Hardware Scope}
+
+The implementation uses CPU arrays and the headless OpenCV wheel. There is no CUDA or ROCm execution path. AMD's published Radeon Linux support table for ROCm 7.2.1 \cite{ref8} does not list the RX 7600. No Radeon device was available for a hardware test. A machine with that card can run this CPU path independently of GPU acceleration.
+\newpage
+\section{Scope and Reproducibility}
+
+\subsection{Privacy Boundary}
+
+The interface accepts a generated portrait and capture. An offline gallery and fictional source identifiers replace web search and personal profiles. The system never accesses a camera or sends images to a server. Limiting data collection this way offers no formal privacy guarantee for other applications of the underlying routines.
+
+\subsection{Reproduction}
+
+After installation, \texttt{make check} verifies the released tables and the automated tests. \code{make reproduce} regenerates training, selection, evaluation, profiling and plots under \texttt{build/results/}. The pipeline needs no external data or weights. \code{make paper} compiles the report from the released figures.
+
+The query log records both relevant image ranks, the best class, similarity, score gap and eye error. Zero ranks indicate absent or unrankable queries. Detector failures use $-1$ for eye error and predicted class. The verifier reconstructs ranking metrics and decisions, then checks text F1 against the annotations. Numerical differences across platforms may affect close scores.
+
+\begin{lstlisting}
+synthface query 7 --condition mixed
+make check
+make reproduce
+make paper
+\end{lstlisting}
+
+\section{Conclusion and Future Work}
+
+The largest observed ranking loss came from bypassing alignment. The learned projection alone matched fused top-1, and preprocessing differences were too small to support a universal choice. The abstention rule prevented all eight enrolled misrankings from releasing records, while five absent queries still passed. A future study should vary gallery size and renderer style independently, repeat calibration across seeds and add hard negatives with eye-like patterns. A second generator would be a stronger test of detector transfer than another random split of these drawings.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}
+
+\bibitem{ref1} OpenCV. \href{https://docs.opencv.org/4.12.0/d5/daf/tutorial_py_histogram_equalization.html}{Histograms, part 2. Histogram equalization}. OpenCV 4.12 documentation, including CLAHE.
+\bibitem{ref2} R. A. Fisher. \href{https://doi.org/10.1111/j.1469-1809.1936.tb02137.x}{The use of multiple measurements in taxonomic problems}. \emph{Annals of Eugenics} 7, 179--188, 1936.
+\bibitem{ref3} N. Dalal and B. Triggs. \href{https://doi.org/10.1109/CVPR.2005.177}{Histograms of oriented gradients for human detection}. CVPR, 886--893, 2005.
+\bibitem{ref4} F. Schroff, D. Kalenichenko and J. Philbin. \href{https://arxiv.org/abs/1503.03832}{FaceNet. A unified embedding for face recognition and clustering}. CVPR, 2015.
+\bibitem{ref5} J. Deng et al. \href{https://arxiv.org/abs/1801.07698}{ArcFace. Additive angular margin loss for deep face recognition}. arXiv:1801.07698, version 4, 2022.
+\bibitem{ref6} Dlib. \href{https://dlib.net/face_recognition.py.html}{Face recognition Python example}. Dlib documentation and model descriptions.
+\bibitem{ref7} J. Devlin, M.-W. Chang, K. Lee and K. Toutanova. \href{https://aclanthology.org/N19-1423/}{BERT. Pre-training of deep bidirectional transformers for language understanding}. NAACL-HLT, 4171--4186, 2019.
+\bibitem{ref8} AMD. \href{https://rocm.docs.amd.com/projects/radeon-ryzen/en/latest/docs/compatibility/compatibilityrad/native_linux/native_linux_compatibility.html}{Linux support matrices by ROCm version}. Radeon GPU support table for ROCm 7.2.1.
+\end{thebibliography}
+
+\end{document}

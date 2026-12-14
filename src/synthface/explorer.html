@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Synthetic face retrieval / Explorer</title>
+<style>
+:root{--ground:#0a0a0a;--blue:#70adff;--bright:#aad2ff;--soft:#829fc6;--line:#223550;--focus:#b3dcff}
+*{box-sizing:border-box}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--ground);color:var(--blue);font:15px/1.5 "Courier New",Courier,"Liberation Mono",monospace}
+button,select{font:inherit;color:inherit;background:var(--ground);border:0;border-radius:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:hover,a:hover,select:hover{color:var(--bright)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+::selection{background:var(--bright);color:var(--ground)}
+p,h1,h2,figure{margin:0}
+main{width:min(1104px,calc(100% - 260px));margin:0 auto}
+.top,.row,.fields,.summary,figcaption,.turn{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{margin:18px 26px 0}
+.top,nav,small,h2,.label{font-size:12px;line-height:1.55;letter-spacing:.13em;text-transform:uppercase;font-weight:400}
+.turn{gap:16px}
+.turn button{font-size:21px;line-height:32px;min-width:32px}
+header{margin:42px 0 34px}
+h1{font-size:clamp(28px,3vw,40px);font-weight:400;line-height:1.1;letter-spacing:-.045em}
+#head,.soft,.source,footer,figcaption span{color:var(--soft)}
+#head{margin-top:9px;font-size:14px}
+.controls{display:flex;align-items:end;gap:36px;margin-top:27px;flex-wrap:wrap}
+.controls label{display:grid;gap:3px}
+select{min-width:164px;border-bottom:1px solid var(--line);padding:4px 0 5px;color:var(--bright);font-size:16px}
+#state{margin-left:auto;color:var(--bright);font-weight:bold;padding:5px 0}
+#state.no{font-weight:400}
+nav{display:grid;gap:22px;position:fixed;right:24px;top:44%;text-align:right;color:var(--soft);font-size:11px}
+nav a[aria-current]{color:var(--bright)}
+nav a[aria-current]::before{content:"— ";color:var(--blue)}
+section{margin-bottom:50px}
+.row{margin-bottom:13px;flex-wrap:wrap}
+.row .soft,figcaption,.summary,.source,footer{font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.frame{display:block;width:100%;cursor:zoom-in}
+img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+.frame:hover img{outline:1px solid var(--blue);outline-offset:3px}
+figcaption{margin-top:9px;gap:6px;flex-wrap:wrap}
+.summary{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;flex-wrap:wrap}
+#warnings:not(:empty){margin-top:12px;color:var(--bright)}
+#matches:empty{display:none}
+.fields{align-items:flex-start;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);padding:20px 0 24px}
+.fields b,.fields span{display:block;overflow-wrap:anywhere}
+.fields b{font-size:18px;color:var(--bright);margin:7px 0;font-weight:400}
+.fields span{font-size:13px;color:var(--soft)}
+.source{margin:5px 0}
+footer{padding:18px 0 46px;border-top:1px solid var(--line)}
+footer p{margin:6px 0}
+#policy{color:var(--blue)}
+dialog{background:var(--ground);border:0;color:var(--blue);padding:0;width:min(78vh,90vw);max-height:96dvh}
+dialog::backdrop{background:#050505f5}
+dialog .row{margin:8px 0;gap:6px}
+dialog button{padding:7px}
+dialog img{max-height:72dvh;cursor:zoom-out}
+@media(max-width:980px){
+  main{width:auto;margin:0 24px}
+  nav{position:static;display:flex;justify-content:flex-start;gap:22px;margin-bottom:20px}
+  nav a[aria-current]::before{content:none}
+  .controls{gap:16px}
+  .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+}
+@media(max-width:660px){
+  body{font-size:14px}
+  main,.top{margin-inline:16px}
+  .top{font-size:10px;letter-spacing:.07em;margin-top:12px}
+  .turn{gap:4px}
+  header{margin:32px 0 24px}
+  .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  select{min-width:0;width:100%;font-size:14px}
+  #state{grid-column:1/-1;margin:0}
+  .grid{gap:9px}
+  figcaption,.summary{font-size:12px;gap:4px}
+  figcaption{flex-direction:column;align-items:start}
+  .row{gap:4px}
+  .row .soft{font-size:12px}
+  .summary{justify-content:flex-start;gap:4px 16px}
+  section{margin-bottom:36px}
+  .fields b{font-size:16px}
+}
+</style>
+</head>
+<body id="top">
+<div class="top">
+  <a href="#top">DIP / query explorer</a>
+  <div class="turn">
+    <button id="prev" aria-label="Previous query">←</button>
+    <span id="counter"></span>
+    <button id="next" aria-label="Next query">→</button>
+  </div>
+</div>
+<main>
+<header>
+  <h1>synthetic face retrieval.</h1>
+  <p id="head"></p>
+  <div class="controls">
+    <label><span class="label">Portrait</span><select id="person"></select></label>
+    <label><span class="label">Condition</span><select id="condition"></select></label>
+    <output id="state" aria-live="polite"></output>
+  </div>
+</header>
+<nav aria-label="Query sections">
+  <a href="#query" aria-current="location">Query</a>
+  <a href="#ranked">Matches</a>
+  <a href="#notes">Evidence</a>
+  <a href="#method">Method</a>
+</nav>
+<section id="query">
+  <div class="row"><h2>01 / Query</h2><span class="soft" id="time"></span></div>
+  <div class="grid" id="stages"></div>
+  <div class="summary" id="quality"></div>
+  <p id="warnings"></p>
+</section>
+<section id="ranked">
+  <div class="row"><h2>02 / Ranked references</h2><span class="soft" id="metric"></span></div>
+  <div class="grid" id="matches"></div>
+  <div class="summary" id="scores"></div>
+</section>
+<section id="notes">
+  <div class="row"><h2>03 / Source evidence</h2><span class="soft" id="origin"></span></div>
+  <div id="evidence"></div>
+</section>
+<footer id="method">
+  <div class="row"><h2>04 / Decision rule</h2><a href="#top">↑ Back to top</a></div>
+  <p id="policy"></p>
+  <p>A match must pass both thresholds. Scores measure similarity and do not estimate probability.</p>
+  <p>These are recorded CPU results for fictional portraits and documents. Select an image to enlarge it. Use the arrow keys to browse.</p>
+  <p>Digital Image Processing · <time datetime="2025-11">November 2025</time></p>
+</footer>
+</main>
+<dialog id="viewer" aria-label="Enlarged image">
+  <div class="row"><span id="caption"></span><button id="close" autofocus>Close ×</button></div>
+  <img id="large" alt="">
+  <div class="row">
+    <button id="back" aria-label="Previous image">← Previous</button>
+    <small id="position"></small>
+    <button id="forward" aria-label="Next image">Next →</button>
+  </div>
+</dialog>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+const fmt=id=>'P'+String(id).padStart(3,'0');
+const pad=value=>String(value).padStart(2,'0');
+const node=(tag,text,cls='')=>{
+  const n=document.createElement(tag);
+  n.textContent=text;
+  n.className=cls;
+  return n;
+};
+const viewer=el('viewer');
+let frames=[],activeFrame=0;
+
+function show(index){
+  activeFrame=(index+frames.length)%frames.length;
+  const item=frames[activeFrame];
+  el('large').src=item.src;
+  el('large').alt=el('caption').textContent=item.label;
+  el('position').textContent=pad(activeFrame+1)+' / '+pad(frames.length);
+  if(!viewer.open) viewer.showModal();
+}
+function picture(src,name,value){
+  const fig=node('figure','');
+  if(src){
+    const button=node('button','','frame');
+    const img=new Image();
+    const label=name+' / '+value;
+    const index=frames.push({src,label})-1;
+    img.src=src;
+    img.alt=label;
+    button.setAttribute('aria-label','Enlarge '+label);
+    button.append(img);
+    button.onclick=()=>show(index);
+    fig.append(button);
+  }
+  const cap=node('figcaption',name);
+  cap.append(node('span',src?value:'Unavailable'));
+  fig.append(cap);
+  return fig;
+}
+
+function evidence(q){
+  const panel=el('evidence');
+  panel.replaceChildren();
+  el('origin').textContent=q.accepted?fmt(q.candidates[0].id)+' / fictional record':'Withheld';
+  if(!q.metadata){
+    panel.append(node('p','No match was accepted. The archive record is withheld.'));
+    return;
+  }
+  const fields=node('div','','fields');
+  for(const [key,f] of Object.entries(q.metadata.fields)){
+    const cell=node('div','');
+    const fallback=f.state==='conflict'?'Conflicting sources':'Missing';
+    cell.append(node('small',key),node('b',f.value??fallback));
+    for(const s of f.evidence) cell.append(node('span',s.source+' / '+s.text));
+    fields.append(cell);
+  }
+  panel.append(fields);
+  for(const [source,text] of Object.entries(q.metadata.sources)){
+    panel.append(node('p',source+' / '+text,'source'));
+  }
+}
+
+const p=data.policy;
+const steps=data.conditions.length;
+const count=data.portraits.length*steps;
+const current=()=>el('person').selectedIndex*steps+el('condition').selectedIndex;
+function update(){
+  const id=Number(el('person').value);
+  const q=data.queries[id+'-'+el('condition').value];
+  el('counter').textContent=pad(current()+1)+' / '+pad(count);
+  el('state').textContent=q.accepted?'Accepted / '+fmt(q.candidates[0].id):'Abstained';
+  el('state').className=q.accepted?'':'no';
+  el('time').textContent=q.ms.toFixed(2)+' ms on CPU';
+  frames=[];
+  el('stages').replaceChildren(picture(q.input,'Input',fmt(id)),picture(q.aligned,'Aligned','64 × 64'),picture(q.enhanced,'Enhanced',p.preprocessing));
+  const stats=[['Mean',q.quality.brightness],['Contrast',q.quality.contrast],['Eye score',q.detector_score]];
+  el('quality').replaceChildren(...stats.map(([k,v])=>node('span',k+' '+v.toFixed(2))));
+  el('warnings').textContent=q.warnings.join(' / ');
+  el('matches').replaceChildren(...q.candidates.map((m,i)=>
+    picture(data.refs[2*m.id+m.view],pad(i+1)+' / '+fmt(m.id),m.score.toFixed(3))));
+  el('scores').replaceChildren(node('span',q.gap===null?'No ranking':'Score gap '+q.gap.toFixed(3)),node('span',id<data.known?'Expected '+fmt(id):'Absent from gallery'));
+  evidence(q);
+}
+function advance(delta){
+  if(viewer.open) return show(activeFrame+delta);
+  const next=(current()+delta+count)%count;
+  el('person').selectedIndex=Math.floor(next/steps);
+  el('condition').selectedIndex=next%steps;
+  update();
+}
+el('head').textContent=data.known+' portraits / '+2*data.known+' references / offline';
+el('metric').textContent=p.metric+' similarity';
+el('policy').textContent=p.preprocessing+' / '+p.feature+' / minimum score '+p.threshold.toFixed(4)+' / minimum gap '+p.margin.toFixed(4);
+for(const i of data.portraits) el('person').add(new Option(fmt(i)+(i<data.known?' enrolled':' absent'),i));
+for(const c of data.conditions) el('condition').add(new Option(c==='small'?'Low resolution':c[0].toUpperCase()+c.slice(1),c));
+el('person').value=data.portraits[1];
+el('condition').value='mixed';
+el('person').onchange=el('condition').onchange=update;
+el('prev').onclick=el('back').onclick=()=>advance(-1);
+el('next').onclick=el('forward').onclick=()=>advance(1);
+el('large').onclick=el('close').onclick=()=>viewer.close();
+viewer.onclick=event=>{if(event.target===viewer) viewer.close()};
+document.addEventListener('keydown',event=>{
+  if(event.target.tagName==='SELECT'||event.altKey||event.metaKey||event.ctrlKey) return;
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+    event.preventDefault();
+    advance(event.key==='ArrowLeft'?-1:1);
+  }
+});
+const links=Array.from(document.querySelectorAll('nav a'));
+function markSection(){
+  const visible=links.filter(link=>document.querySelector(link.hash).getBoundingClientRect().top<=innerHeight*.4);
+  const bottom=scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+  const here=bottom?links.at(-1):visible.at(-1)||links[0];
+  for(const link of links){
+    if(link===here) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('scroll',markSection,{passive:true});
+update();
+markSection();
+</script>
+</body>
+</html>

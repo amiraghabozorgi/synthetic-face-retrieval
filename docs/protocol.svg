@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="172" viewBox="0 0 1040 172" role="img">
+  <title>reproducing the benchmark.</title>
+  <rect width="1040" height="172" fill="#0a0a0a"/>
+  <g font-family="'Courier New', Courier, 'Liberation Mono', monospace">
+    <text x="34" y="46" font-size="16" letter-spacing="2" fill="#86a9d8">SYNTHETIC FACE RETRIEVAL</text>
+    <text x="1006" y="46" font-size="16" text-anchor="end" fill="#86a9d8">Amir Mohammad Aghabozorgi</text>
+    <path d="M34 68H1006" stroke="#253a55"/>
+    <text x="32" y="131" font-size="50" letter-spacing="-2" fill="#70adff">reproducing the benchmark.</text>
+  </g>
+</svg>

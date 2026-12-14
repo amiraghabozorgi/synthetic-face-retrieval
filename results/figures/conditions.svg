@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="659.944062pt" height="329.567147pt" viewBox="0 0 659.944062 329.567147" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 329.567147
+L 659.944062 329.567147
+L 659.944062 0
+L 0 0
+z
+" style="fill: #0a0a0a"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 117.424063 280.059022
+L 641.944063 280.059022
+L 641.944063 47.211022
+L 117.424063 47.211022
+z
+" style="fill: #0a0a0a"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 175.704063 280.059022
+L 175.704063 47.211022
+" clip-path="url(#p932bb0e791)" style="fill: none; stroke: #253a55; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="ma2258b7ffb" d="M 0 0
+L 0 3.5
+" style="stroke: #86a9d8; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#ma2258b7ffb" x="175.704063" y="280.059022" style="fill: #86a9d8; stroke: #86a9d8; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: middle; fill: #86a9d8" x="175.704063" y="295.030585" transform="rotate(-0 175.704063 295.030585)">85</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 321.404063 280.059022
+L 321.404063 47.211022
+" clip-path="url(#p932bb0e791)" style="fill: none; stroke: #253a55; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#ma2258b7ffb" x="321.404063" y="280.059022" style="fill: #86a9d8; stroke: #86a9d8; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: middle; fill: #86a9d8" x="321.404063" y="295.030585" transform="rotate(-0 321.404063 295.030585)">90</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 467.104063 280.059022
+L 467.104063 47.211022
+" clip-path="url(#p932bb0e791)" style="fill: none; stroke: #253a55; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#ma2258b7ffb" x="467.104063" y="280.059022" style="fill: #86a9d8; stroke: #86a9d8; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: middle; fill: #86a9d8" x="467.104063" y="295.030585" transform="rotate(-0 467.104063 295.030585)">95</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 612.804063 280.059022
+L 612.804063 47.211022
+" clip-path="url(#p932bb0e791)" style="fill: none; stroke: #253a55; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#ma2258b7ffb" x="612.804063" y="280.059022" style="fill: #86a9d8; stroke: #86a9d8; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: middle; fill: #86a9d8" x="612.804063" y="295.030585" transform="rotate(-0 612.804063 295.030585)">100</text>
+     </g>
+    </g>
+    <g id="text_5">
+     <text style="font-size: 11px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: middle; fill: #aad2ff" x="379.684063" y="309.284647" transform="rotate(-0 379.684063 309.284647)">Share of enrolled queries (%)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_9">
+      <defs>
+       <path id="m61fb250069" d="M 0 0
+L -3.5 0
+" style="stroke: #aad2ff; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m61fb250069" x="117.424063" y="61.585436" style="fill: #aad2ff; stroke: #aad2ff; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 11px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: end; fill: #aad2ff" x="110.424063" y="65.571217" transform="rotate(-0 110.424063 65.571217)">Clean</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m61fb250069" x="117.424063" y="90.742461" style="fill: #aad2ff; stroke: #aad2ff; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 11px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: end; fill: #aad2ff" x="110.424063" y="94.728242" transform="rotate(-0 110.424063 94.728242)">Dim</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m61fb250069" x="117.424063" y="119.899485" style="fill: #aad2ff; stroke: #aad2ff; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 11px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: end; fill: #aad2ff" x="110.424063" y="123.885267" transform="rotate(-0 110.424063 123.885267)">Contrast</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m61fb250069" x="117.424063" y="149.05651" style="fill: #aad2ff; stroke: #aad2ff; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 11px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: end; fill: #aad2ff" x="110.424063" y="153.042291" transform="rotate(-0 110.424063 153.042291)">Noise</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m61fb250069" x="117.424063" y="178.213535" style="fill: #aad2ff; stroke: #aad2ff; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 11px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: end; fill: #aad2ff" x="110.424063" y="182.199316" transform="rotate(-0 110.424063 182.199316)">Blur</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m61fb250069" x="117.424063" y="207.37056" style="fill: #aad2ff; stroke: #aad2ff; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 11px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: end; fill: #aad2ff" x="110.424063" y="211.356341" transform="rotate(-0 110.424063 211.356341)">Low resolution</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m61fb250069" x="117.424063" y="236.527584" style="fill: #aad2ff; stroke: #aad2ff; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 11px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: end; fill: #aad2ff" x="110.424063" y="240.513366" transform="rotate(-0 110.424063 240.513366)">Mixed</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m61fb250069" x="117.424063" y="265.684609" style="fill: #aad2ff; stroke: #aad2ff; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 11px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: end; fill: #aad2ff" x="110.424063" y="269.670391" transform="rotate(-0 110.424063 269.670391)">Occlusion</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 117.424063 280.059023
+L 117.424063 47.211023
+" style="fill: none; stroke: #253a55; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 117.424063 280.059022
+L 641.944063 280.059022
+" style="fill: none; stroke: #253a55; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="mf447eb19c9" d="M 0 3.316625
+C 0.879579 3.316625 1.723251 2.967164 2.345208 2.345208
+C 2.967164 1.723251 3.316625 0.879579 3.316625 0
+C 3.316625 -0.879579 2.967164 -1.723251 2.345208 -2.345208
+C 1.723251 -2.967164 0.879579 -3.316625 0 -3.316625
+C -0.879579 -3.316625 -1.723251 -2.967164 -2.345208 -2.345208
+C -2.967164 -1.723251 -3.316625 -0.879579 -3.316625 0
+C -3.316625 0.879579 -2.967164 1.723251 -2.345208 2.345208
+C -1.723251 2.967164 -0.879579 3.316625 0 3.316625
+z
+" style="stroke: #aad2ff"/>
+    </defs>
+    <g clip-path="url(#p932bb0e791)">
+     <use xlink:href="#mf447eb19c9" x="612.804063" y="57.795023" style="fill: #aad2ff; stroke: #aad2ff"/>
+     <use xlink:href="#mf447eb19c9" x="612.804063" y="86.952047" style="fill: #aad2ff; stroke: #aad2ff"/>
+     <use xlink:href="#mf447eb19c9" x="612.804063" y="116.109072" style="fill: #aad2ff; stroke: #aad2ff"/>
+     <use xlink:href="#mf447eb19c9" x="612.804063" y="145.266097" style="fill: #aad2ff; stroke: #aad2ff"/>
+     <use xlink:href="#mf447eb19c9" x="558.166563" y="174.423122" style="fill: #aad2ff; stroke: #aad2ff"/>
+     <use xlink:href="#mf447eb19c9" x="521.741563" y="203.580146" style="fill: #aad2ff; stroke: #aad2ff"/>
+     <use xlink:href="#mf447eb19c9" x="612.804063" y="232.737171" style="fill: #aad2ff; stroke: #aad2ff"/>
+     <use xlink:href="#mf447eb19c9" x="612.804063" y="261.894196" style="fill: #aad2ff; stroke: #aad2ff"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="mcccc423938" d="M -3.316625 3.316625
+L 3.316625 3.316625
+L 3.316625 -3.316625
+L -3.316625 -3.316625
+z
+" style="stroke: #70adff"/>
+    </defs>
+    <g clip-path="url(#p932bb0e791)">
+     <use xlink:href="#mcccc423938" x="612.804063" y="65.375849" style="fill: #70adff; stroke: #70adff"/>
+     <use xlink:href="#mcccc423938" x="612.804063" y="94.532874" style="fill: #70adff; stroke: #70adff"/>
+     <use xlink:href="#mcccc423938" x="612.804063" y="123.689899" style="fill: #70adff; stroke: #70adff"/>
+     <use xlink:href="#mcccc423938" x="612.804063" y="152.846923" style="fill: #70adff; stroke: #70adff"/>
+     <use xlink:href="#mcccc423938" x="558.166563" y="182.003948" style="fill: #70adff; stroke: #70adff"/>
+     <use xlink:href="#mcccc423938" x="521.741563" y="211.160973" style="fill: #70adff; stroke: #70adff"/>
+     <use xlink:href="#mcccc423938" x="576.379063" y="240.317998" style="fill: #70adff; stroke: #70adff"/>
+     <use xlink:href="#mcccc423938" x="212.129063" y="269.475023" style="fill: #70adff; stroke: #70adff"/>
+    </g>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: end; fill: #70adff" x="599.691063" y="69.711208" transform="rotate(-0 599.691063 69.711208)">100.0</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: end; fill: #70adff" x="599.691063" y="98.868233" transform="rotate(-0 599.691063 98.868233)">100.0</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: end; fill: #70adff" x="599.691063" y="128.025258" transform="rotate(-0 599.691063 128.025258)">100.0</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 10px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: end; fill: #70adff" x="599.691063" y="157.182282" transform="rotate(-0 599.691063 157.182282)">100.0</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 10px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: end; fill: #70adff" x="545.053563" y="186.339307" transform="rotate(-0 545.053563 186.339307)">98.1</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 10px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: end; fill: #70adff" x="508.628563" y="215.496332" transform="rotate(-0 508.628563 215.496332)">96.9</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 10px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: end; fill: #70adff" x="563.266063" y="244.653357" transform="rotate(-0 563.266063 244.653357)">98.8</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 10px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: end; fill: #70adff" x="199.016063" y="273.810381" transform="rotate(-0 199.016063 273.810381)">86.2</text>
+   </g>
+   <g id="legend_1">
+    <g id="PathCollection_3">
+     <g>
+      <use xlink:href="#mf447eb19c9" x="243.256563" y="27.484062" style="fill: #aad2ff; stroke: #aad2ff"/>
+     </g>
+    </g>
+    <g id="text_22">
+     <text style="font-size: 11px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #aad2ff" x="263.056563" y="30.371562" transform="rotate(-0 263.056563 30.371562)">Ranked first</text>
+    </g>
+    <g id="PathCollection_4">
+     <g>
+      <use xlink:href="#mcccc423938" x="375.277188" y="27.484062" style="fill: #70adff; stroke: #70adff"/>
+     </g>
+    </g>
+    <g id="text_23">
+     <text style="font-size: 11px; font-family: 'Courier New', 'Courier', 'Liberation Mono', 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #aad2ff" x="395.077188" y="30.371562" transform="rotate(-0 395.077188 30.371562)">Correct and accepted</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p932bb0e791">
+   <rect x="117.424063" y="47.211022" width="524.52" height="232.848"/>
+  </clipPath>
+ </defs>
+</svg>

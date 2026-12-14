@@ -1,0 +1,17 @@
+{
+  "config": {
+    "seed": 271828,
+    "train": 120,
+    "known": 80,
+    "unknown": 40,
+    "captures": 2,
+    "far_budget": 0.05
+  },
+  "policy": {
+    "preprocessing": "stretch",
+    "feature": "fusion",
+    "metric": "cosine",
+    "threshold": 0.8213273286819459,
+    "margin": 0.025
+  }
+}

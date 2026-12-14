@@ -1,0 +1,11 @@
+{
+  "system": "Linux",
+  "machine": "x86_64",
+  "count": 1920,
+  "startup_seconds": 1.2986446080000178,
+  "peak_rss_mib": 65.01171875,
+  "reference_bytes": 1169920,
+  "median_ms": 1.1379174999888164,
+  "p95_ms": 1.3634018000004742,
+  "mean_ms": 1.1667102593743077
+}

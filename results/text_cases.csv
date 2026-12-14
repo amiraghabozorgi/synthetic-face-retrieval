@@ -1,0 +1,41 @@
+method,case,text,expected,extracted
+labels,0,Alias: Oru Lake. Age: 42.,"[('age', '42'), ('alias', 'Oru Lake')]","[('age', '42'), ('alias', 'Oru Lake')]"
+labels,1,Role: map maker. Region: Nine Pines.,"[('region', 'Nine Pines'), ('role', 'map maker')]","[('region', 'Nine Pines'), ('role', 'map maker')]"
+labels,2,ALIAS: Zev-Mir. Age: unknown.,"[('alias', 'Zev-Mir')]","[('alias', 'Zev-Mir')]"
+labels,3,Age: 091. Role: weaver.,"[('age', '091'), ('role', 'weaver')]","[('age', '091'), ('role', 'weaver')]"
+labels,4,Known as Kova. From Old Harbour.,"[('alias', 'Kova'), ('region', 'Old Harbour')]",[]
+labels,5,Goes by Mavi Dell. Aged 28.,"[('age', '28'), ('alias', 'Mavi Dell')]",[]
+labels,6,Works as an archivist. Based in Nera.,"[('region', 'Nera'), ('role', 'archivist')]",[]
+labels,7,Occupation: potter. Age is 46.,"[('age', '46'), ('role', 'potter')]",[]
+labels,8,Serves as a guide. Call sign: Venn.,"[('alias', 'Venn'), ('role', 'guide')]",[]
+labels,9,Home region: Aster. Alias: Tira.,"[('alias', 'Tira'), ('region', 'Aster')]","[('alias', 'Tira')]"
+labels,10,An illustrator living in Midlake.,"[('region', 'Midlake'), ('role', 'illustrator')]",[]
+labels,11,Age: 255. Alias: undisclosed.,[],[]
+labels,12,Region: unknown. Code: Ferris.,[],[]
+labels,13,Known as Delta Three. Role: pilot.,"[('alias', 'Delta Three'), ('role', 'pilot')]","[('role', 'pilot')]"
+labels,14,The card lists Nola as the curator.,"[('alias', 'Nola'), ('role', 'curator')]",[]
+labels,15,"From memory, the archive is empty.",[],[]
+labels,16,Region: Low Vale; Age: 33; Role: conservator.,"[('age', '33'), ('region', 'Low Vale'), ('role', 'conservator')]","[('age', '33'), ('region', 'Low Vale'), ('role', 'conservator')]"
+labels,17,Age: not recorded. From North Fen.,"[('region', 'North Fen')]",[]
+labels,18,Alias:  Rumi   Dane. Region: Mist.,"[('alias', 'Rumi Dane'), ('region', 'Mist')]","[('alias', 'Rumi Dane'), ('region', 'Mist')]"
+labels,19,No further notes.,[],[]
+context,0,Alias: Oru Lake. Age: 42.,"[('age', '42'), ('alias', 'Oru Lake')]","[('age', '42'), ('alias', 'Oru Lake')]"
+context,1,Role: map maker. Region: Nine Pines.,"[('region', 'Nine Pines'), ('role', 'map maker')]","[('region', 'Nine Pines'), ('role', 'map maker')]"
+context,2,ALIAS: Zev-Mir. Age: unknown.,"[('alias', 'Zev-Mir')]","[('alias', 'Zev-Mir')]"
+context,3,Age: 091. Role: weaver.,"[('age', '091'), ('role', 'weaver')]","[('age', '091'), ('role', 'weaver')]"
+context,4,Known as Kova. From Old Harbour.,"[('alias', 'Kova'), ('region', 'Old Harbour')]","[('alias', 'Kova'), ('region', 'Old Harbour')]"
+context,5,Goes by Mavi Dell. Aged 28.,"[('age', '28'), ('alias', 'Mavi Dell')]","[('age', '28'), ('alias', 'Mavi Dell')]"
+context,6,Works as an archivist. Based in Nera.,"[('region', 'Nera'), ('role', 'archivist')]","[('region', 'Nera'), ('role', 'archivist')]"
+context,7,Occupation: potter. Age is 46.,"[('age', '46'), ('role', 'potter')]","[('age', '46'), ('role', 'potter')]"
+context,8,Serves as a guide. Call sign: Venn.,"[('alias', 'Venn'), ('role', 'guide')]","[('alias', 'Venn'), ('role', 'guide')]"
+context,9,Home region: Aster. Alias: Tira.,"[('alias', 'Tira'), ('region', 'Aster')]","[('alias', 'Tira'), ('region', 'Aster')]"
+context,10,An illustrator living in Midlake.,"[('region', 'Midlake'), ('role', 'illustrator')]",[]
+context,11,Age: 255. Alias: undisclosed.,[],[]
+context,12,Region: unknown. Code: Ferris.,[],[]
+context,13,Known as Delta Three. Role: pilot.,"[('alias', 'Delta Three'), ('role', 'pilot')]","[('alias', 'Delta Three'), ('role', 'pilot')]"
+context,14,The card lists Nola as the curator.,"[('alias', 'Nola'), ('role', 'curator')]",[]
+context,15,"From memory, the archive is empty.",[],"[('region', 'memory')]"
+context,16,Region: Low Vale; Age: 33; Role: conservator.,"[('age', '33'), ('region', 'Low Vale'), ('role', 'conservator')]","[('age', '33'), ('region', 'Low Vale'), ('role', 'conservator')]"
+context,17,Age: not recorded. From North Fen.,"[('region', 'North Fen')]","[('region', 'North Fen')]"
+context,18,Alias:  Rumi   Dane. Region: Mist.,"[('alias', 'Rumi Dane'), ('region', 'Mist')]","[('alias', 'Rumi Dane'), ('region', 'Mist')]"
+context,19,No further notes.,[],[]

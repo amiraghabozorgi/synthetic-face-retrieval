@@ -1,0 +1,14 @@
+change,preprocessing,feature,metric,top1,top5,map
+selected,stretch,fusion,cosine,0.99375,0.99375,0.993338628846239
+preprocessing,raw,fusion,cosine,0.99375,0.99375,0.9938491535150102
+preprocessing,normalize,fusion,cosine,0.99375,0.99375,0.9938500404106684
+preprocessing,gamma,fusion,cosine,0.99375,0.99375,0.9938379298031986
+preprocessing,denoise,fusion,cosine,0.99375,0.99375,0.9932125803825512
+preprocessing,equalize,fusion,cosine,0.99375,0.99453125,0.9898080852612846
+preprocessing,clahe,fusion,cosine,0.99375,0.99375,0.9938893056358502
+preprocessing,adaptive,fusion,cosine,0.99375,0.99375,0.9938526865051445
+feature,stretch,pixels,cosine,0.965625,0.9921875,0.9580123739192563
+feature,stretch,hog,cosine,0.91640625,0.96953125,0.9239805873910119
+feature,stretch,fisher,cosine,0.99375,0.99453125,0.9931270634114873
+metric,stretch,fusion,l1,0.99375,0.99375,0.9933139591277456
+fixed crop,stretch,fusion,cosine,0.171875,0.346875,0.16299843815992307
